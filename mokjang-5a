@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>충만한교회 운정 초등 5A 목장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #3B82C4;
+    --sky-light: #EBF3FB;
+    --sky-dark: #1E5FA3;
+    --gold: #C9A74D;
+    --gold-light: #FAF4E6;
+    --green: #4A9068;
+    --green-light: #EAF4EE;
+    --warm: #F7F4EF;
+    --text: #1C1C1E;
+    --text-sub: #5A5A6A;
+    --text-muted: #9999AA;
+    --border: #E2DDD5;
+    --white: #FFFFFF;
+    --card-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    --serif: 'Noto Serif KR', serif;
+    --sans: 'Noto Sans KR', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--warm);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--sky-dark);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  }
+  .header-inner {
+    max-width: 900px; margin: 0 auto;
+    padding: 18px 20px 0;
+  }
+  .header-title {
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .header-sub {
+    text-align: center;
+    color: rgba(255,255,255,0.65);
+    font-size: 0.78rem;
+    margin-top: 3px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-top: 14px;
+    overflow-x: auto;
+  }
+  nav button {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 10px 18px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    letter-spacing: 0.2px;
+  }
+  nav button:hover { color: #fff; }
+  nav button.active {
+    color: #fff;
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── MAIN ── */
+  main { max-width: 900px; margin: 0 auto; padding: 32px 16px 60px; }
+
+  .section { display: none; animation: fadeUp 0.35s ease; }
+  .section.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--card-shadow);
+    padding: 28px 24px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--sky-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-title svg { flex-shrink: 0; }
+
+  /* ── INTRO ── */
+  .greeting {
+    background: var(--sky-light);
+    border: 1px solid #C3DCF0;
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-size: 0.92rem;
+    color: var(--text-sub);
+    line-height: 1.85;
+    margin-bottom: 24px;
+  }
+  .greeting strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--sky-dark);
+    margin-bottom: 6px;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .head-teachers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .head-teacher-card {
+    background: var(--sky-light);
+    border: 1px solid #C3DCF0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar-lg {
+    width: 48px; height: 48px;
+    background: var(--sky);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .avatar-lg svg { color: #fff; }
+  .head-teacher-name {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--sky-dark);
+  }
+  .head-teacher-role {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .teacher-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .teacher-chip {
+    background: var(--warm);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .avatar-sm {
+    width: 30px; height: 30px;
+    background: #E8E4DC;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ── WORSHIP ── */
+  .worship-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 600px) {
+    .worship-grid { grid-template-columns: 1fr; }
+    .head-teachers { grid-template-columns: 1fr; }
+  }
+  .info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .info-main {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .info-sub {
+    font-size: 0.82rem;
+    color: var(--text-sub);
+  }
+  .map-placeholder {
+    margin-top: 16px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #EDF2F7;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+  .map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    background: var(--sky);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .map-link:hover { background: var(--sky-dark); }
+
+  /* ── GALLERY ── */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    font-family: var(--sans);
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: var(--text-sub);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover { border-color: var(--sky); color: var(--sky); }
+  .filter-btn.active {
+    background: var(--sky-dark);
+    border-color: var(--sky-dark);
+    color: #fff;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+  }
+  .gallery-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .gallery-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.11);
+    border-color: var(--sky);
+  }
+  .gallery-thumb {
+    height: 160px;
+    background: var(--sky-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .gallery-body { padding: 14px 16px; }
+  .gallery-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--sky-light);
+    color: var(--sky-dark);
+    margin-bottom: 7px;
+  }
+  .gallery-title {
+    font-family: var(--serif);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .gallery-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.73rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* GALLERY DETAIL */
+  .detail-view { display: none; }
+  .detail-view.active { display: block; animation: fadeUp 0.3s ease; }
+  .gallery-list.hidden { display: none; }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-sub);
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 16px;
+    transition: color 0.2s;
+  }
+  .back-btn:hover { color: var(--sky-dark); }
+
+  .detail-card {
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+  }
+  .detail-header {
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .detail-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: var(--sky-light);
+    color: var(--sky-dark);
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .detail-title {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  .detail-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .detail-body {
+    padding: 24px;
+    background: var(--warm);
+  }
+  .detail-img-area {
+    width: 100%;
+    height: 280px;
+    background: var(--sky-light);
+    border-radius: 10px;
+    border: 1px dashed #B0CCE8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+  .detail-content {
+    font-size: 0.92rem;
+    color: var(--text-sub);
+    line-height: 1.9;
+    white-space: pre-line;
+  }
+
+  /* ── BOARD ── */
+  .board-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0;
+  }
+  .board-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border: none;
+    background: none;
+    font-family: var(--sans);
+    font-size: 0.87rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    margin-bottom: -1px;
+  }
+  .board-tab:hover { color: var(--sky-dark); }
+  .board-tab.active {
+    color: var(--sky-dark);
+    border-bottom-color: var(--sky-dark);
+  }
+
+  .post-list {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 16px;
+  }
+  .post-item {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .post-item:last-child { border-bottom: none; }
+  .post-item:hover { background: var(--warm); }
+  .post-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .post-title-text {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    flex: 1;
+  }
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .post-empty {
+    padding: 40px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--sky-dark);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--sky); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--text);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-secondary:hover { opacity: 0.85; }
+  .btn-row { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+  /* MODAL (글쓰기) */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    overflow: hidden;
+    animation: fadeUp 0.25s ease;
+  }
+  .modal-header {
+    padding: 20px 22px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-header-title {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--sky-dark);
+  }
+  .modal-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 1.3rem;
+    line-height: 1;
+    padding: 2px 6px;
+  }
+  .modal-body { padding: 20px 22px; }
+  .form-group { margin-bottom: 14px; }
+  .form-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+  .form-input, .form-textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    color: var(--text);
+    background: var(--warm);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--sky);
+    background: #fff;
+  }
+  .form-textarea { min-height: 100px; }
+  .modal-footer {
+    padding: 14px 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .btn-cancel {
+    background: var(--warm);
+    border: 1px solid var(--border);
+    color: var(--text-sub);
+    border-radius: 7px;
+    padding: 9px 16px;
+    font-family: var(--sans);
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  /* UPLOAD MODAL */
+  .upload-area {
+    border: 2px dashed #B0CCE8;
+    border-radius: 10px;
+    background: var(--sky-light);
+    padding: 28px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.83rem;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    margin-bottom: 14px;
+  }
+  .upload-area:hover { border-color: var(--sky); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1A2333;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    font-size: 0.77rem;
+    padding: 22px 16px;
+    letter-spacing: 0.3px;
+  }
+  footer span { color: rgba(255,255,255,0.6); }
+
+  /* ── ICON HELPER ── */
+  .icon { display: inline-block; width: 18px; height: 18px; vertical-align: middle; }
+  svg { display: inline-block; }
+
+  @media (max-width: 480px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .teacher-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-title">충만한교회 운정 초등 5A 목장</div>
+    <div class="header-sub">하나님의 사랑 안에서 자라나는 우리 목장</div>
+    <nav>
+      <button class="active" onclick="showTab('intro', this)">소개</button>
+      <button onclick="showTab('worship', this)">예배</button>
+      <button onclick="showTab('gallery', this)">활동 사진</button>
+      <button onclick="showTab('board', this)">게시판</button>
+    </nav>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ① 소개 -->
+  <div id="tab-intro" class="section active">
+    <div class="card">
+      <div class="card-title">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        목장 소개 및 섬기는 분들
+      </div>
+
+      <div class="greeting">
+        <strong>안녕하세요, 초등 5A 목장입니다.</strong>
+        우리 12명의 아이들이 하나님의 말씀 안에서 바르게 성장하고,
+        서로 사랑하며 기쁨이 넘치는 목장이 되기를 소망합니다.
+        가정에서도 많은 기도와 관심 부탁드립니다.
+      </div>
+
+      <div class="section-label">부장 목자</div>
+      <div class="head-teachers" style="margin-bottom:24px">
+        <div class="head-teacher-card">
+          <div class="avatar-lg">
+            <svg width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </div>
+          <div>
+            <div class="head-teacher-name">이종필 목자</div>
+            <div class="head-teacher-role">초등 5A 목장 총괄</div>
+          </div>
+        </div>
+        <div class="head-teacher-card">
+          <div class="avatar-lg">
+            <svg width="22" height="22" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </div>
+          <div>
+            <div class="head-teacher-name">이기열 목자</div>
+            <div class="head-teacher-role">초등 5A 목장 총괄</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">반 목자</div>
+      <div class="teacher-grid">
+        <div class="teacher-chip">
+          <div class="avatar-sm"><svg width="14" height="14" fill="none" stroke="#888" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          차시윤 목자
+        </div>
+        <div class="teacher-chip">
+          <div class="avatar-sm"><svg width="14" height="14" fill="none" stroke="#888" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          황미경 목자
+        </div>
+        <div class="teacher-chip">
+          <div class="avatar-sm"><svg width="14" height="14" fill="none" stroke="#888" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          오창주 목자
+        </div>
+        <div class="teacher-chip">
+          <div class="avatar-sm"><svg width="14" height="14" fill="none" stroke="#888" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          이권능 목자
+        </div>
+        <div class="teacher-chip">
+          <div class="avatar-sm"><svg width="14" height="14" fill="none" stroke="#888" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          김은향 목자
+        </div>
+        <div class="teacher-chip">
+          <div class="avatar-sm"><svg width="14" height="14" fill="none" stroke="#888" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          고혜미 목자
+        </div>
+        <div class="teacher-chip">
+          <div class="avatar-sm"><svg width="14" height="14" fill="none" stroke="#888" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          선양희 목자
+        </div>
+        <div class="teacher-chip">
+          <div class="avatar-sm"><svg width="14" height="14" fill="none" stroke="#888" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          김해성 목자
+        </div>
+        <div class="teacher-chip">
+          <div class="avatar-sm"><svg width="14" height="14" fill="none" stroke="#888" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          신세정 목자
+        </div>
+        <div class="teacher-chip">
+          <div class="avatar-sm"><svg width="14" height="14" fill="none" stroke="#888" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          이춘원 목자
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 예배 -->
+  <div id="tab-worship" class="section">
+    <div class="worship-grid">
+      <div class="card">
+        <div class="card-title">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          예배 시간
+        </div>
+        <div class="info-row">
+          <div class="info-main">주일 오전 11시 00분</div>
+          <div class="info-sub">예배 10분 전까지 도착하여 기도로 준비합니다.</div>
+        </div>
+        <div style="margin-top:20px; padding:14px 16px; background:var(--gold-light); border:1px solid #E8D8A0; border-radius:9px;">
+          <div style="font-size:0.72rem; font-weight:600; color:var(--gold); letter-spacing:1px; margin-bottom:4px;">MEMO</div>
+          <div style="font-size:0.85rem; color:var(--text-sub);">출석 체크는 예배 시작 전 목자에게 확인 받습니다.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          예배 위치
+        </div>
+        <div class="info-row" style="margin-bottom:8px">
+          <div class="info-main">충만한교회 운정 성전</div>
+          <div class="info-sub">지하 1층 116호</div>
+          <div class="info-sub" style="margin-top:4px">경기 파주시 한빛로 5</div>
+        </div>
+        <div class="map-placeholder">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          지도 이미지를 여기에 삽입하세요
+          <span style="font-size:0.73rem">(image_76a2a1.jpg)</span>
+        </div>
+        <a class="map-link" href="https://map.naver.com/v5/search/충만한교회 파주 운정" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          네이버 지도에서 보기
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 활동 사진 -->
+  <div id="tab-gallery" class="section">
+
+    <!-- 목록 뷰 -->
+    <div id="gallery-list">
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterGallery('weekly', this)">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          주간 활동
+        </button>
+        <button class="filter-btn" onclick="filterGallery('birthday', this)">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          생일자
+        </button>
+        <button class="filter-btn" onclick="filterGallery('newFriend', this)">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+          새 친구
+        </button>
+        <button class="filter-btn" onclick="filterGallery('bulletin', this)">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          온라인 주보
+        </button>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid"></div>
+
+      <div class="btn-row" style="margin-top:16px">
+        <button class="btn-secondary" onclick="openUploadModal()">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          사진 올리기
+        </button>
+      </div>
+    </div>
+
+    <!-- 상세 뷰 -->
+    <div id="gallery-detail" class="detail-view">
+      <button class="back-btn" onclick="closeDetail()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        목록으로 돌아가기
+      </button>
+      <div class="detail-card">
+        <div class="detail-header">
+          <div id="detail-badge" class="detail-badge"></div>
+          <div id="detail-title" class="detail-title"></div>
+          <div class="detail-meta">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span id="detail-author"></span>
+            <span>·</span>
+            <span id="detail-date"></span>
+          </div>
+        </div>
+        <div class="detail-body">
+          <div class="detail-img-area">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            사진이 표시되는 영역입니다
+          </div>
+          <div id="detail-content" class="detail-content"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ 게시판 -->
+  <div id="tab-board" class="section">
+    <div class="board-tabs">
+      <button class="board-tab active" onclick="switchBoard('word', this)">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        말씀
+      </button>
+      <button class="board-tab" onclick="switchBoard('grace', this)">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        은혜 나눔
+      </button>
+      <button class="board-tab" onclick="switchBoard('prayer', this)">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        중보 기도 신청
+      </button>
+    </div>
+
+    <div id="post-list" class="post-list"></div>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="openWriteModal()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        글쓰기
+      </button>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 <span>충만한교회 운정 초등 5A 목장</span>. All rights reserved.
+</footer>
+
+<!-- 글쓰기 모달 -->
+<div id="write-modal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-title">글쓰기</div>
+      <button class="modal-close" onclick="closeWriteModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">제목</label>
+        <input id="write-title" class="form-input" type="text" placeholder="제목을 입력하세요">
+      </div>
+      <div class="form-group">
+        <label class="form-label">작성자</label>
+        <input id="write-author" class="form-input" type="text" placeholder="이름 또는 닉네임">
+      </div>
+      <div class="form-group">
+        <label class="form-label">내용</label>
+        <textarea id="write-content" class="form-textarea" placeholder="내용을 입력하세요"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeWriteModal()">취소</button>
+      <button class="btn-primary" onclick="submitPost()">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        등록
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 사진 올리기 모달 -->
+<div id="upload-modal" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-header-title">사진 올리기</div>
+      <button class="modal-close" onclick="closeUploadModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="upload-area" onclick="document.getElementById('file-input').click()">
+        <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin-bottom:8px;color:var(--sky)"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <div>클릭하여 사진을 선택하거나 여기로 드래그하세요</div>
+        <div style="font-size:0.73rem;margin-top:4px">JPG, PNG, GIF 지원</div>
+        <input id="file-input" type="file" accept="image/*" style="display:none">
+      </div>
+      <div class="form-group">
+        <label class="form-label">제목</label>
+        <input id="upload-title" class="form-input" type="text" placeholder="사진 제목">
+      </div>
+      <div class="form-group">
+        <label class="form-label">카테고리</label>
+        <select id="upload-category" class="form-input">
+          <option value="weekly">주간 활동</option>
+          <option value="birthday">생일자</option>
+          <option value="newFriend">새 친구</option>
+          <option value="bulletin">온라인 주보</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">내용</label>
+        <textarea id="upload-content" class="form-textarea" placeholder="사진 설명을 입력하세요"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeUploadModal()">취소</button>
+      <button class="btn-primary" onclick="submitUpload()">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+        업로드
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+const CATEGORY_NAMES = {
+  weekly: '주간 활동',
+  birthday: '생일자',
+  newFriend: '새 친구',
+  bulletin: '온라인 주보'
+};
+const BOARD_NAMES = { word: '말씀', grace: '은혜 나눔', prayer: '중보 기도 신청' };
+
+let galleryData = [
+  { id:1, category:'weekly',   title:'봄 소풍 다녀왔습니다',          date:'2026-04-12', author:'이종필 목자', content:'아이들과 함께 즐거운 봄 소풍을 다녀왔습니다.\n화창한 날씨 속에서 뛰어놀며 교제하는 귀한 시간이었습니다.' },
+  { id:2, category:'weekly',   title:'성경 퀴즈 대회 결승전',         date:'2026-04-05', author:'이기열 목자', content:'초등부 전체 성경 퀴즈 대회에서 우리 5A 목장이 좋은 성적을 거두었습니다!' },
+  { id:3, category:'birthday', title:'4월 생일 파티 (지민, 민준)',    date:'2026-04-19', author:'황미경 목자', content:'4월에 태어난 지민이와 민준이의 생일을 축하했습니다.\n하나님의 사랑 안에서 건강하게 자라도록 기도해주세요.' },
+  { id:4, category:'newFriend',title:'새 친구 서연이를 환영합니다',   date:'2026-04-19', author:'차시윤 목자', content:'오늘 우리 목장에 새로운 친구 서연이가 왔습니다.\n5A 목장의 가족이 된 것을 진심으로 환영합니다.' },
+  { id:5, category:'bulletin', title:'4월 3주차 목장 주보',           date:'2026-04-19', author:'오창주 목자', content:'이번 주 목장 모임 나눔 질문과 공지사항이 담긴 온라인 주보입니다.' },
+  { id:6, category:'weekly',   title:'공과 공부 시간',                date:'2026-03-28', author:'이권능 목자', content:'진지하게 하나님의 말씀을 배우고 나누는 아이들의 모습입니다.' },
+];
+
+let boardData = {
+  word:   [
+    { id:1, title:'이번 주 요절 말씀 (요한복음 3장 16절)', author:'반목자', date:'2026-04-19' },
+    { id:2, title:'지난 주 설교 요약',                    author:'반목자', date:'2026-04-12' },
+  ],
+  grace:  [
+    { id:1, title:'오늘 찬양 중에 큰 은혜를 받았습니다.', author:'학생A', date:'2026-04-20' },
+    { id:2, title:'친구와 화해하게 하심에 감사합니다.',   author:'학생B', date:'2026-04-15' },
+  ],
+  prayer: [
+    { id:1, title:'할머니 건강을 위해 기도해주세요.',                    author:'학생C', date:'2026-04-21' },
+    { id:2, title:'다음 주 시험을 지혜롭게 준비하도록 기도해주세요.', author:'학생D', date:'2026-04-18' },
+  ]
+};
+
+let currentGalleryFilter = 'weekly';
+let currentBoard = 'word';
+
+// ── TAB ──
+function showTab(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'gallery') renderGallery();
+  if (name === 'board')   renderBoard();
+}
+
+// ── GALLERY ──
+function filterGallery(cat, btn) {
+  currentGalleryFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGallery();
+}
+
+function renderGallery() {
+  const grid = document.getElementById('gallery-grid');
+  const items = galleryData.filter(p => p.category === currentGalleryFilter);
+  if (items.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:50px 20px;background:var(--white);border-radius:12px;border:1px solid var(--border);color:var(--text-muted);font-size:0.88rem;">등록된 사진이 없습니다.</div>';
+    return;
+  }
+  grid.innerHTML = items.map(p => `
+    <div class="gallery-card" onclick="openDetail(${p.id})">
+      <div class="gallery-thumb">
+        <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span style="font-size:0.73rem">사진 영역</span>
+      </div>
+      <div class="gallery-body">
+        <div class="gallery-badge">${CATEGORY_NAMES[p.category]}</div>
+        <div class="gallery-title">${p.title}</div>
+        <p style="font-size:0.78rem;color:var(--text-muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${p.content}</p>
+        <div class="gallery-meta">
+          <span>${p.author}</span>
+          <span>${p.date}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openDetail(id) {
+  const p = galleryData.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('detail-badge').textContent = CATEGORY_NAMES[p.category];
+  document.getElementById('detail-title').textContent = p.title;
+  document.getElementById('detail-author').textContent = p.author;
+  document.getElementById('detail-date').textContent = p.date;
+  document.getElementById('detail-content').textContent = p.content;
+  document.getElementById('gallery-list').classList.add('hidden');
+  const detail = document.getElementById('gallery-detail');
+  detail.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function closeDetail() {
+  document.getElementById('gallery-list').classList.remove('hidden');
+  document.getElementById('gallery-detail').classList.remove('active');
+}
+
+// ── BOARD ──
+function switchBoard(type, btn) {
+  currentBoard = type;
+  document.querySelectorAll('.board-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderBoard();
+}
+
+function renderBoard() {
+  const list = document.getElementById('post-list');
+  const posts = boardData[currentBoard] || [];
+  if (posts.length === 0) {
+    list.innerHTML = '<div class="post-empty">등록된 게시물이 없습니다.</div>';
+    return;
+  }
+  list.innerHTML = posts.map((p, i) => `
+    <div class="post-item">
+      <div class="post-item-row">
+        <div class="post-title-text">${p.title}</div>
+        <div class="post-meta">
+          <span>${p.author}</span>
+          <span>${p.date}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── WRITE MODAL ──
+function openWriteModal() {
+  document.getElementById('write-modal').classList.add('open');
+}
+function closeWriteModal() {
+  document.getElementById('write-modal').classList.remove('open');
+  document.getElementById('write-title').value = '';
+  document.getElementById('write-author').value = '';
+  document.getElementById('write-content').value = '';
+}
+function submitPost() {
+  const title  = document.getElementById('write-title').value.trim();
+  const author = document.getElementById('write-author').value.trim() || '익명';
+  if (!title) { alert('제목을 입력해 주세요.'); return; }
+  const today = new Date().toISOString().slice(0,10);
+  const newPost = { id: Date.now(), title, author, date: today };
+  boardData[currentBoard].unshift(newPost);
+  closeWriteModal();
+  renderBoard();
+}
+
+// ── UPLOAD MODAL ──
+function openUploadModal() {
+  document.getElementById('upload-modal').classList.add('open');
+}
+function closeUploadModal() {
+  document.getElementById('upload-modal').classList.remove('open');
+  document.getElementById('upload-title').value = '';
+  document.getElementById('upload-content').value = '';
+}
+function submitUpload() {
+  const title    = document.getElementById('upload-title').value.trim();
+  const category = document.getElementById('upload-category').value;
+  const content  = document.getElementById('upload-content').value.trim();
+  if (!title) { alert('제목을 입력해 주세요.'); return; }
+  const today = new Date().toISOString().slice(0,10);
+  const newItem = { id: Date.now(), category, title, date: today, author: '목자', content: content || '' };
+  galleryData.unshift(newItem);
+  closeUploadModal();
+  currentGalleryFilter = category;
+  document.querySelectorAll('.filter-btn').forEach((b,i) => {
+    const cats = ['weekly','birthday','newFriend','bulletin'];
+    b.classList.toggle('active', cats[i] === category);
+  });
+  renderGallery();
+}
+
+// close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+});
+
+// init
+renderGallery();
+renderBoard();
+</script>
+</body>
+</html>
